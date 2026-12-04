@@ -6,25 +6,41 @@ import Banner from "@/components/Banner/Banner";
 import TagSelect from "@/components/TagSelect/TagSelect";
 import RecipeCard from "@/components/RecipeCard/RecipeCard";
 import recipes from "@/data/recipes.json";
+const debug = process.env.NEXT_PUBLIC_DEBUG === "true";
+
+// transforme un tag en clé normalisée (minuscule et sans s à la fin)
+function tagKey(value) {
+  return value.toLowerCase().replace(/s$/, "");
+}
 
 // retire les doublons et trie la liste
 function unique(list) {
   const values = new Map();
-  list.forEach((value) => {
-    const key = value.toLowerCase();
-    if (!values.has(key)) values.set(key, value);
+  const sortedList = [...list].sort();
+  if(debug){console.log('tag values before unique processing', sortedList);}
+  sortedList.forEach((value) => {
+    const key = tagKey(value);
+    const existing = values.get(key);
+
+    if (existing === undefined ||
+      (existing.toLowerCase().endsWith("s") && !value.toLowerCase().endsWith("s")) // si l'existant est au pluriel, on remplace par le singulier
+    ) {
+      values.set(key, value);
+    }
   });
-  return [...values.values()].sort();
+  const uniqueValues = [...values.values()].sort();
+  if(debug){console.log('tag values after unique processing', uniqueValues);}
+  return uniqueValues;
 }
 
-// vérifie si une valeur est présente dans une liste sans tenir compte de la casse
-function includesIgnoreCase(list, value) {
-  return list.some((item) => item.toLowerCase() === value.toLowerCase());
+// vérifie si une valeur équivalente est présente dans une liste
+function includesTag(list, value) {
+  return list.some((item) => sameTag(item, value));
 }
 
-// vérifie si deux chaînes sont égales sans tenir compte de la casse
-function ignoreCase(a, b) {
-  return a.toLowerCase() === b.toLowerCase();
+// compare les tags sans tenir compte de la casse ni du pluriel
+function sameTag(a, b) {
+  return tagKey(a) === tagKey(b);
 }
 
 export default function Home() {
@@ -38,9 +54,9 @@ export default function Home() {
 
     // vérifie que tous les tags d'ingrédients, d'appareils et d'ustensiles sont présents
     return (
-      ingredientTags.every((tag) => includesIgnoreCase(ingredients, tag)) &&
-      applianceTags.every((tag) => ignoreCase(recipe.appliance, tag)) &&
-      ustensilTags.every((tag) => includesIgnoreCase(recipe.ustensils, tag))
+      ingredientTags.every((tag) => includesTag(ingredients, tag)) &&
+      applianceTags.every((tag) => sameTag(recipe.appliance, tag)) &&
+      ustensilTags.every((tag) => includesTag(recipe.ustensils, tag))
     );
   });
 
@@ -49,17 +65,17 @@ export default function Home() {
   // pour les ingrédients
   const ingredientOptions = unique(
     filteredRecipes.flatMap((r) => r.ingredients.map((i) => i.ingredient)) // extrait tous les ingrédients des recettes filtrées
-  ).filter((tag) => !includesIgnoreCase(ingredientTags, tag)); // retire les ingrédients déjà sélectionnés
+  ).filter((tag) => !includesTag(ingredientTags, tag)); // retire les ingrédients déjà sélectionnés
 
   // de même pour les appareils
   const applianceOptions = unique(
     filteredRecipes.map((r) => r.appliance)
-  ).filter((tag) => !includesIgnoreCase(applianceTags, tag));
+  ).filter((tag) => !includesTag(applianceTags, tag));
 
   // de même pour les ustensiles
   const ustensilOptions = unique(
     filteredRecipes.flatMap((r) => r.ustensils)
-  ).filter((tag) => !includesIgnoreCase(ustensilTags, tag));
+  ).filter((tag) => !includesTag(ustensilTags, tag));
 
   // tags sélectionnés avec fonction de suppression
   const selectedTags = [
