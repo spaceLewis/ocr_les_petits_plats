@@ -46,21 +46,34 @@ function sameTag(a, b) {
 }
 
 export default function Home() {
+  const [search, setSearch] = useState(""); // état pour le texte de recherche saisi par l'utilisateur
   const [ingredientTags, setIngredientTags] = useState([]); // état pour les tags d'ingrédients sélectionnés
   const [applianceTags, setApplianceTags] = useState([]); // pour les tags d'appareils sélectionnés
   const [ustensilTags, setUstensilTags] = useState([]); // pour les tags d'ustensiles sélectionnés
 
-  // recettes filtrées avec les tags sélectionnés
+  const searchText = search.trim().toLowerCase(); // normalise le texte de recherche en minuscules et sans espaces au début et à la fin
+
+  // recherche dans les recettes puis applique les tags sélectionnés.
   const filteredRecipes = recipes.filter((recipe) => {
     const ingredients = recipe.ingredients.map((i) => i.ingredient); // extrait la liste des ingrédients de la recette
 
+    // vérifie si la recette correspond au texte de recherche
+    const matchesSearch =
+      searchText.length < 3 || // si le texte de recherche fait moins de 3 caractères, on ignore la recherche
+      recipe.name.toLowerCase().includes(searchText) ||
+      recipe.description.toLowerCase().includes(searchText) ||
+      ingredients.some((ingredient) => ingredient.toLowerCase().includes(searchText));
+
     // vérifie que tous les tags d'ingrédients, d'appareils et d'ustensiles sont présents
     return (
+      matchesSearch &&
       ingredientTags.every((tag) => includesTag(ingredients, tag)) &&
       applianceTags.every((tag) => sameTag(recipe.appliance, tag)) &&
       ustensilTags.every((tag) => includesTag(recipe.ustensils, tag))
     );
   });
+
+  if (debug) {console.log("Recherche principale", { searchText, results: filteredRecipes.length });}
 
   // tags disponibles d'après les recettes restantes, sans ceux déjà sélectionnés
 
@@ -88,7 +101,7 @@ export default function Home() {
 
   return (
     <>
-      <Banner />
+      <Banner search={search} onSearchChange={setSearch} />
 
       <main className={styles.main}>
         <div className={styles.filters}>
@@ -132,6 +145,11 @@ export default function Home() {
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
+        {filteredRecipes.length === 0 && searchText.length >= 3 && (
+          <p role="status">
+            Aucune recette ne contient ‘{search}’, vous pouvez chercher &apos;tarte aux pommes&apos;, &apos;poisson&apos;, etc.
+          </p>
+        )}
       </main>
     </>
   );

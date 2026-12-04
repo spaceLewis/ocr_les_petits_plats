@@ -2,7 +2,7 @@ import Image from "next/image";
 import styles from "./Banner.module.css";
 import SearchBar from "@/components/SearchBar/SearchBar";
 
-export default function Banner() {
+export default function Banner({ search, onSearchChange }) {
   return (
     <header className={styles.banner}>
       <Image
@@ -17,7 +17,7 @@ export default function Banner() {
         <br />
         du quotidien, simples et délicieuses
       </h1>
-      <SearchBar />
-    </header>
+        <SearchBar search={search} onSearchChange={onSearchChange} /> 
+      </header>
   );
 }
