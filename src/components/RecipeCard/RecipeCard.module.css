@@ -1,0 +1,72 @@
+.card {
+  overflow: hidden;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.imageContainer {
+  position: relative;
+  height: 250px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.time {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 14px;
+  background: #ffd15b;
+  font-size: 0.75rem;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.name {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-anton), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin-bottom: 0.75rem;
+  color: #7a7a7a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(4 * 1.4em);
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.ingredients {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  list-style: none;
+}
+
+.ingredientName {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.quantity {
+  color: #7a7a7a;
+  font-size: 0.8rem;
+}

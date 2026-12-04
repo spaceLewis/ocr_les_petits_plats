@@ -1,0 +1,45 @@
+.searchBar {
+  display: flex;
+  width: 100%;
+  max-width: 700px;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 12px;
+}
+
+.input {
+  flex: 1; /* prend tout l'espace disponible */
+  padding: 0 1rem;
+  border: 0;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.2s ease, color 0.2s ease; /* transition pour la couleur de fond et la couleur du texte */
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  background-color: currentColor;
+  mask: url("/icons/loop.svg") center / contain no-repeat;
+}
+
+.button:hover,
+.button:focus-visible,
+.button:active {
+  background: #FFD15B;
+  color: #000;
+}
