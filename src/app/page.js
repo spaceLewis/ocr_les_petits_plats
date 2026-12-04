@@ -147,7 +147,10 @@ export default function Home() {
         </div>
         {filteredRecipes.length === 0 && searchText.length >= 3 && (
           <p role="status">
-            Aucune recette ne contient ‘{search}’, vous pouvez chercher &apos;tarte aux pommes&apos;, &apos;poisson&apos;, etc.
+            Aucune recette ne contient ‘{search}’
+            {selectedTags.length > 0
+              ? ` avec ${selectedTags.length > 1 ? "les filtres" : "le filtre"} ${selectedTags.map((tag) => tag.name).join(", ")}`
+              : ", vous pouvez chercher 'tarte aux pommes', 'poisson', etc."}
           </p>
         )}
       </main>
