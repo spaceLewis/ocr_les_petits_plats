@@ -16,6 +16,7 @@ export default function TagSelect({ label, options, onSelect }) {
   function handleSelect(option) {
     onSelect(option);
     setSearch("");
+    setIsOpen(false);
   }
 
   return (
