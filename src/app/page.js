@@ -9,7 +9,22 @@ import recipes from "@/data/recipes.json";
 
 // retire les doublons et trie la liste
 function unique(list) {
-  return [...new Set(list)].sort();
+  const values = new Map();
+  list.forEach((value) => {
+    const key = value.toLowerCase();
+    if (!values.has(key)) values.set(key, value);
+  });
+  return [...values.values()].sort();
+}
+
+// vérifie si une valeur est présente dans une liste sans tenir compte de la casse
+function includesIgnoreCase(list, value) {
+  return list.some((item) => item.toLowerCase() === value.toLowerCase());
+}
+
+// vérifie si deux chaînes sont égales sans tenir compte de la casse
+function ignoreCase(a, b) {
+  return a.toLowerCase() === b.toLowerCase();
 }
 
 export default function Home() {
@@ -23,9 +38,9 @@ export default function Home() {
 
     // vérifie que tous les tags d'ingrédients, d'appareils et d'ustensiles sont présents
     return (
-      ingredientTags.every((tag) => ingredients.includes(tag)) &&
-      applianceTags.every((tag) => recipe.appliance === tag) &&
-      ustensilTags.every((tag) => recipe.ustensils.includes(tag))
+      ingredientTags.every((tag) => includesIgnoreCase(ingredients, tag)) &&
+      applianceTags.every((tag) => ignoreCase(recipe.appliance, tag)) &&
+      ustensilTags.every((tag) => includesIgnoreCase(recipe.ustensils, tag))
     );
   });
 
@@ -34,17 +49,17 @@ export default function Home() {
   // pour les ingrédients
   const ingredientOptions = unique(
     filteredRecipes.flatMap((r) => r.ingredients.map((i) => i.ingredient)) // extrait tous les ingrédients des recettes filtrées
-  ).filter((tag) => !ingredientTags.includes(tag)); // retire les ingrédients déjà sélectionnés
+  ).filter((tag) => !includesIgnoreCase(ingredientTags, tag)); // retire les ingrédients déjà sélectionnés
 
   // de même pour les appareils
   const applianceOptions = unique(
     filteredRecipes.map((r) => r.appliance)
-  ).filter((tag) => !applianceTags.includes(tag));
+  ).filter((tag) => !includesIgnoreCase(applianceTags, tag));
 
   // de même pour les ustensiles
   const ustensilOptions = unique(
     filteredRecipes.flatMap((r) => r.ustensils)
-  ).filter((tag) => !ustensilTags.includes(tag));
+  ).filter((tag) => !includesIgnoreCase(ustensilTags, tag));
 
   // tags sélectionnés avec fonction de suppression
   const selectedTags = [
