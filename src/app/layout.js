@@ -1,5 +1,6 @@
 import { Anton, Manrope } from "next/font/google";
 import "./globals.css";
+import Footer from "@/components/Footer/Footer";
 
 const anton = Anton({
   weight: "400",
@@ -20,7 +21,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${anton.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

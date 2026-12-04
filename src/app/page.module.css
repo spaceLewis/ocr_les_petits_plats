@@ -1,4 +1,5 @@
 .main {
+  flex: 1; /* prend tout l'espace disponible */
   max-width: 1240px;
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
