@@ -28,7 +28,9 @@ function unique(list) {
       values.set(key, value);
     }
   });
-  const uniqueValues = [...values.values()].sort();
+  const uniqueValues = [...values.values()]
+    .map((value) => value.charAt(0).toUpperCase() + value.slice(1)) // met la première lettre en majuscule
+    .sort();
   if(debug){console.log('tag values after unique processing', uniqueValues);}
   return uniqueValues;
 }
