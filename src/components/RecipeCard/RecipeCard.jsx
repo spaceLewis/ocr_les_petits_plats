@@ -2,7 +2,7 @@ import Image from "next/image";
 import styles from "./RecipeCard.module.css";
 
 export default function RecipeCard({ recipe }) {
-  const { name, image, time, description, ingredients } = recipe;
+  const { name, image, time, description, ingredients } = recipe; /* destructuration de l'objet recipe */
 
   return (
     <article className={styles.card}>

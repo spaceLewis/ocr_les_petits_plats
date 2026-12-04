@@ -1,5 +1,5 @@
 .card {
-  overflow: hidden;
+  overflow: hidden; /* cache le contenu qui dépasse */
   background: white;
   border-radius: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -16,8 +16,8 @@
 
 .time {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 1rem; /* positionné à 1rem du bord supérieur */
+  right: 1rem; /* positionné à 1rem du bord droit */
   padding: 0.3rem 0.8rem;
   border-radius: 14px;
   background: #ffd15b;
@@ -47,8 +47,8 @@
 .description {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  max-height: calc(4 * 1.4em);
+  overflow: hidden; /* cache le contenu qui dépasse */
+  max-height: calc(4 * 1.4em); /* limite la hauteur à 4 lignes */
   margin-bottom: 1.5rem;
   font-size: 0.85rem;
   line-height: 1.4;
@@ -56,7 +56,7 @@
 
 .ingredients {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* deux colonnes égales */
   gap: 1rem;
   list-style: none;
 }
