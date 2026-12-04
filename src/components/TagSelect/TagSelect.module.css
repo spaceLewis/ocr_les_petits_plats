@@ -1,3 +1,7 @@
+.wrapper {
+  position: relative;
+}
+
 .select {
   min-width: 160px;
   padding: 1rem;
@@ -6,5 +10,48 @@
   background: white;
   font-family: inherit;
   font-size: 0.9rem;
+  text-align: left;
   cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: white;
+}
+
+.search {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.list {
+  max-height: 220px;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.option {
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #ffd15b;
 }
