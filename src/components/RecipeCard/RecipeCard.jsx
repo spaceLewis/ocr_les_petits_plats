@@ -1,19 +1,22 @@
+import Link from "next/link";
 import Image from "next/image";
 import styles from "./RecipeCard.module.css";
 
 export default function RecipeCard({ recipe }) {
-  const { name, image, time, description, ingredients } = recipe; /* destructuration de l'objet recipe */
+  const { name, slug, image, time, description, ingredients } = recipe; /* destructuration de l'objet recipe */
 
   return (
     <article className={styles.card}>
       <div className={styles.imageContainer}>
-        <Image
-          src={`/images/recettes/${image}`}
-          alt={name}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className={styles.image}
-        />
+        <Link href={`/recette/${slug}`} className={styles.imageLink}>
+          <Image
+            src={`/images/recettes/${image}`}
+            alt={name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className={styles.image}
+          />
+        </Link>
         <span className={styles.time}>{time}min</span>
       </div>
 
