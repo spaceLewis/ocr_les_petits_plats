@@ -8,6 +8,11 @@ import RecipeCard from "@/components/RecipeCard/RecipeCard";
 import recipes from "@/data/recipes.json";
 const debug = process.env.NEXT_PUBLIC_DEBUG === "true";
 
+// normalise le texte de recherche en mettant en minuscule et sans accents
+function normalizeSearch(value) {
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
+
 // transforme un tag en clé normalisée (minuscule et sans s à la fin)
 function tagKey(value) {
   return value.toLowerCase().replace(/s$/, "");
@@ -51,7 +56,7 @@ export default function Home() {
   const [applianceTags, setApplianceTags] = useState([]); // pour les tags d'appareils sélectionnés
   const [ustensilTags, setUstensilTags] = useState([]); // pour les tags d'ustensiles sélectionnés
 
-  const searchText = search.trim().toLowerCase(); // normalise le texte de recherche en minuscules et sans espaces au début et à la fin
+  const searchText = normalizeSearch(search.trim());
 
   // recherche dans les recettes puis applique les tags sélectionnés.
   const filteredRecipes = recipes.filter((recipe) => {
@@ -60,9 +65,9 @@ export default function Home() {
     // vérifie si la recette correspond au texte de recherche
     const matchesSearch =
       searchText.length < 3 || // si le texte de recherche fait moins de 3 caractères, on ignore la recherche
-      recipe.name.toLowerCase().includes(searchText) ||
-      recipe.description.toLowerCase().includes(searchText) ||
-      ingredients.some((ingredient) => ingredient.toLowerCase().includes(searchText));
+      normalizeSearch(recipe.name).includes(searchText) ||
+      normalizeSearch(recipe.description).includes(searchText) ||
+      ingredients.some((ingredient) => normalizeSearch(ingredient).includes(searchText));
 
     // vérifie que tous les tags d'ingrédients, d'appareils et d'ustensiles sont présents
     return (
